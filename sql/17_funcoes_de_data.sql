@@ -46,3 +46,36 @@ LIMIT 5;                                                                -- 5 | m
    confirmando que o filtro selecionou apenas dezembro de 2017.
    Observação: o código de formato ('%Y', '%m') fica dentro de STRFTIME; o
    valor procurado ('2017', '12') fica após o operador de comparação. */
+
+
+/* -----------------------------------------------------------------------------
+   3. TEMPO DE ENTREGA (JULIANDAY)
+   Pergunta: quantos dias leva entre a compra e a entrega ao cliente?
+   JULIANDAY converte a data em número de dias; a subtração (entrega - compra)
+   retorna a diferença em dias, com a hora na parte decimal (0.5 = meio dia).
+----------------------------------------------------------------------------- */
+
+-- 5 entregas mais demoradas
+SELECT order_id,
+       ROUND(JULIANDAY(order_delivered_customer_date)
+             - JULIANDAY(order_purchase_timestamp), 1) AS dias_entrega
+FROM olist_orders_dataset
+WHERE order_delivered_customer_date IS NOT NULL
+ORDER BY dias_entrega DESC
+LIMIT 5;                                                                -- 5 | maior: 209.6 dias
+
+-- 5 entregas mais rápidas
+SELECT order_id,
+       ROUND(JULIANDAY(order_delivered_customer_date)
+             - JULIANDAY(order_purchase_timestamp), 1) AS dias_entrega
+FROM olist_orders_dataset
+WHERE order_delivered_customer_date IS NOT NULL
+ORDER BY dias_entrega ASC
+LIMIT 5;                                                                -- 5 | menor: 0.5 dia
+
+/* Observações:
+   - Pedidos sem data de entrega (NULL) geram resultado NULL no cálculo; o
+     filtro IS NOT NULL os exclui. Sem ele, na ordem crescente os valores NULL
+     aparecem primeiro e ocupariam as posições iniciais do ranking.
+   - A entrega mais demorada (209.6 dias) é um valor extremo e merece
+     verificação em análises de prazo. */
