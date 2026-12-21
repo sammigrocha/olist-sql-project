@@ -34,7 +34,9 @@ FROM olist_order_items_dataset;                                         -- 0.85 
 
 SELECT MIN(order_purchase_timestamp) AS primeira_compra,
        MAX(order_purchase_timestamp) AS ultima_compra
-FROM olist_orders_dataset;                                              -- última compra: 2018-10-17 17:30:18
+FROM olist_orders_dataset;                                              -- 2016-09-04 21:15:19 | 2018-10-17 17:30:18
+
+/* Resultado: os pedidos vão de 04/09/2016 a 17/10/2018, cerca de 25 meses. */
 
 
 /* -----------------------------------------------------------------------------
