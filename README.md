@@ -75,6 +75,9 @@ A pasta `data/` (arquivos CSV e banco `olist.db`) existe apenas no ambiente loca
 | `21_somas.sql` | somas de pagamentos, itens e frete |
 | `22_medias.sql` | médias e comparação com a divisão manual |
 | `23_minimos_e_maximos.sql` | menores e maiores valores e período das compras |
+| `24_agrupamentos.sql` | contagens e somas por grupo (GROUP BY) |
+| `25_agrupamentos_com_having.sql` | filtros de grupos com HAVING, combinados com WHERE |
+| `26_inner_join.sql` | junção de pedidos e clientes (INNER JOIN) |
 
 ## Principais achados até agora
 
@@ -84,6 +87,7 @@ A pasta `data/` (arquivos CSV e banco `olist.db`) existe apenas no ambiente loca
 - Cerca de 97% dos pedidos estão como `delivered` (96.478).
 - Os preços dos itens vão de R$ 0,85 a R$ 6.735,00.
 - Os pedidos vão de 04/09/2016 a 17/10/2018, as datas da primeira e da última compra registradas.
+- SP (41.746), RJ (12.852) e MG (11.635) somam 66.233 dos 99.441 pedidos (66,6%).
 
 **Clientes**
 - A tabela de clientes tem 99.441 linhas, mas apenas 96.096 clientes distintos (`customer_unique_id`): o `customer_id` identifica o cadastro de cada pedido, e as 3.345 linhas excedentes correspondem a compras repetidas dos mesmos clientes.
@@ -113,7 +117,6 @@ A pasta `data/` (arquivos CSV e banco `olist.db`) existe apenas no ambiente loca
 
 ## Próximos passos
 
-- Agrupamentos (`GROUP BY` e `HAVING`) para calcular totais por estado, status e período.
-- Junção de tabelas (`JOIN`) para análises de vendas, entregas e avaliações.
+- Novas junções de tabelas (`LEFT JOIN` e múltiplos `JOIN`) para análises de vendas, entregas e avaliações.
 - Subconsultas, CTEs e funções de janela para análises mais avançadas.
 - Limpeza e padronização dos dados e modelagem.
