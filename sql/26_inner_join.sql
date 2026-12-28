@@ -27,3 +27,14 @@ INNER JOIN olist_customers_dataset AS clientes
 GROUP BY clientes.customer_state
 ORDER BY total_pedidos DESC;
 
+-- Pergunta 3: Quantas pessoas diferentes compraram em cada estado?
+-- SP: 41.746 pedidos feitos por 40.302 pessoas
+SELECT
+    clientes.customer_state,
+    COUNT(pedidos.order_id) AS total_pedidos,
+    COUNT(DISTINCT clientes.customer_unique_id) AS total_pessoas
+FROM olist_orders_dataset AS pedidos
+INNER JOIN olist_customers_dataset AS clientes
+    ON pedidos.customer_id = clientes.customer_id
+GROUP BY clientes.customer_state
+ORDER BY total_pessoas DESC;
